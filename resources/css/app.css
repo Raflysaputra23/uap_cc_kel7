@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-display: 'Space Grotesk', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --color-kamart-blue: #0072CE;
+    --color-kamart-blue-dark: #005BA6;
+    --color-kamart-blue-soft: #EFF6FF;
+}
+
+::-webkit-scrollbar {
+        width: 5px;
+        height: 10px;
+    }
+
+::-webkit-scrollbar-thumb {
+    background-color: #0072CE;
+    border-radius: 20px;
+}
+
+
+
+@layer base {
+    html,
+    body {
+        background-color: #F8FAFC;
+        color: #0F172A;
+        overflow-x: clip;
+    }
+
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    label:has(> input[type='checkbox'], > input[type='radio']),
+    [role='button'],
+    [role='link'],
+    [role='tab'],
+    [role='menuitem'],
+    [role='option'],
+    [role='switch'],
+    input[type='checkbox'],
+    input[type='radio'],
+    input[type='file'],
+    input[type='submit'],
+    input[type='button'],
+    input[type='reset'],
+    input[type='range'],
+    input[type='color'] {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid #0072CE;
+        outline-offset: 2px;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.skip-link {
+    position: fixed;
+    top: -96px;
+    left: 1rem;
+    z-index: 60;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    background-color: #005BA6;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+@media (min-width: 1024px) {
+    .kamart-sidebar {
+        width: 16rem;
+    }
+
+    html.sidebar-collapsed .kamart-sidebar {
+        width: 5rem;
+    }
+
+    html.sidebar-ready .kamart-sidebar {
+        transition: width 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html.sidebar-collapsed .kamart-sidebar-expanded {
+        display: none;
+    }
+
+    .kamart-sidebar-collapsed-only {
+        display: none;
+    }
+
+    html.sidebar-collapsed .kamart-sidebar-collapsed-only {
+        display: inline-flex;
+    }
+
+    html.sidebar-collapsed .kamart-sidebar-brand {
+        margin-inline: auto;
+    }
+
+    html.sidebar-collapsed .kamart-sidebar-link {
+        justify-content: center;
+        padding-inline: 0.5rem;
+    }
+
+    .kamart-sidebar-chevron {
+        transform: rotate(0deg);
+    }
+
+    html.sidebar-collapsed .kamart-sidebar-chevron {
+        transform: rotate(180deg);
+    }
+
+    html.sidebar-ready .kamart-sidebar-chevron {
+        transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@layer base {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+    }
+}
+
+.receipt-paper :is(h1, h2, h3, h4, h5, h6) {
+    font-family: inherit;
+}
+
+.receipt-paper {
+    width: 100%;
+    margin-inline: auto;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.receipt-paper-58mm {
+    max-width: 58mm;
+}
+
+.receipt-paper-80mm {
+    max-width: 80mm;
+}
+
+.print-only {
+    display: none;
+}
+
+@media print {
+    html,
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    .report-print-root {
+        max-width: none !important;
+        padding: 0 !important;
+    }
+
+    .report-print-card {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+    }
+
+    .receipt-print-canvas {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .receipt-paper {
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .receipt-paper-58mm {
+        width: 100% !important;
+        max-width: 54mm !important;
+    }
+
+    .receipt-paper-80mm {
+        width: 100% !important;
+        max-width: 74mm !important;
+    }
+}

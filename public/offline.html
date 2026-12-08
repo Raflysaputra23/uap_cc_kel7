@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0072CE">
+    <title>Koneksi Terputus - SK4MART</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;
+        }
+        .card {
+            width: 100%;
+            max-width: 28rem;
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        .mark-img {
+            width: 4.5rem;
+            height: 4.5rem;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 1.25rem;
+        }
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0F172A;
+        }
+        p {
+            margin: 0 0 1.5rem;
+            font-size: 0.9375rem;
+            color: #475569;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.625rem 1.25rem;
+            border: 0;
+            border-radius: 0.5rem;
+            background-color: #0072CE;
+            color: #FFFFFF;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover { background-color: #005BA6; }
+        .btn:focus-visible {
+            outline: 2px solid #0072CE;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <img src="/icons/icon-192.png?v=4" alt="SK4MART" width="72" height="72" class="mark-img">
+        <h1>SK4MART sedang offline</h1>
+        <p>Koneksi ke server lokal tidak tersedia. Pastikan server atau jaringan toko aktif, lalu coba muat ulang halaman ini.</p>
+        <button type="button" class="btn" onclick="window.location.reload()">Coba Muat Ulang</button>
+    </main>
+</body>
+</html>
